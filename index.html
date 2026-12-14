@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Pro Payment Declined: Methods Anthropic Accepts and the Address Rule</title>
+<meta name="description" content="Anthropic accepts cards, and ACH only for Enterprise plans and API invoicing, not for web subscriptions. PayPal and Venmo are not accepted at all. What the official pages say, which party owns each decline, and the address detail that fails most often.">
+<link rel="canonical" href="https://waiav123.github.io/claude-payment-declined/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Claude Pro Payment Declined: Methods Anthropic Accepts and the Address Rule">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does Anthropic accept PayPal for Claude Pro?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic states that it does not accept third-party payment processors such as PayPal or Venmo, and that subscriptions purchased on the web are paid by credit or debit card only. ACH bank transfer exists, but only for self-serve Enterprise plans and API accounts on monthly invoicing."}},
+{"@type":"Question","name":"Why does my correct billing address still get declined?","acceptedAnswer":{"@type":"Answer","text":"Because the check compares your entry with what the issuer holds, character by character. Anthropic notes that even a missing accent mark or a misspelled street name can trigger a decline, so the address has to be entered exactly as the issuer has it, not as it normally appears in local mail."}},
+{"@type":"Question","name":"Can I change the date Claude Pro bills me?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Anthropic states there is no way to change the billing date, and that the way to move it is to unsubscribe and resubscribe on the preferred date, which establishes a new monthly cycle on that date. The new cycle is calculated from the resubscription day, not from the old one."}},
+{"@type":"Question","name":"My payment failed and the plan was downgraded. Can I get the old cycle back?","acceptedAnswer":{"@type":"Answer","text":"Anthropic confirms that a failed payment method leads to a downgrade, but does not publish a grace period length or a restoration rule. In practice the reliable path is to settle the outstanding amount and resubscribe, since the billing date follows the resubscription day."}},
+{"@type":"Question","name":"Should I retry after a decline on the Claude checkout page?","acceptedAnswer":{"@type":"Answer","text":"Once, and only after changing the thing most likely responsible: the exact address, the card type, or the verification step with the issuer. Anthropic suggests attempting the transaction again later for temporary failures, but gives no count and no interval, and repeated identical attempts raise the risk score on the card."}}
+]}
+</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.lead{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f1eb;font-weight:600}
+code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--line);background:#fff;color:#333;font-size:14px}
+.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">Payment Error Notes</a>
+    <nav>
+      <a href="#methods">Methods</a>
+      <a href="#table">Ownership</a>
+      <a href="#address">Address rule</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Claude Pro payment declined: the methods Anthropic accepts, and the address rule that fails most often</h1>
+  <p class="meta">Checked 15 December 2026 · about 1,700 words · 8 minute read · official sources linked</p>
+
+  <p class="lead">Most declined Claude Pro payments are not a balance problem. They are a payment-method problem or an address-string problem, and both are decidable before you retry anything.</p>
+
+  <p>This page quotes Anthropic's own billing and decline documentation, states which party can clear each refusal, and keeps the two apart: what is officially recorded, and what is simply not published. It sells no cards, no accounts and no services.</p>
+
+  <h2 id="methods">What Anthropic accepts, and where</h2>
+
+  <p>The method list is narrower than most people assume, and the narrowest part applies exactly where most subscribers buy: a subscription bought on the web is card-only.</p>
+
+  <table>
+    <thead>
+      <tr><th>Method</th><th>Web subscription</th><th>Enterprise plan or API invoicing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Credit card</td><td>Accepted</td><td>Accepted</td></tr>
+      <tr><td>Debit card</td><td>Accepted</td><td>Accepted</td></tr>
+      <tr><td>ACH bank transfer</td><td>Not accepted</td><td>Accepted, monthly invoicing only</td></tr>
+      <tr><td>PayPal</td><td>Not accepted</td><td>Not accepted</td></tr>
+      <tr><td>Venmo</td><td>Not accepted</td><td>Not accepted</td></tr>
+    </tbody>
+  </table>
+
+  <p>The official wording covers all three parts in one paragraph:</p>
+
+  <blockquote>"We accept credit cards and debit cards for all purchases. For self-serve Enterprise plans and API accounts on monthly invoicing, we also accept ACH bank transfers. Please note that we do not accept third-party payment processors such as PayPal or Venmo."</blockquote>
+
+  <p>And the web subscription case is stated separately, which is the line that matters for a Pro or Max purchase on claude.ai:</p>
+
+  <blockquote>"For subscriptions purchased on the web, we only accept credit or debit cards."</blockquote>
+
+  <h2 id="table">Which party owns each decline</h2>
+
+  <p>A declined Claude payment resolves at one of four parties, and the checkout message does not say which; the rows below give the party to check first and whether a retry is allowed at that point.</p>
+
+  <table>
+    <thead>
+      <tr><th>Symptom</th><th>Responsible party</th><th>Action</th><th>Retry window</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Generic decline at the Claude checkout</td>
+        <td>Issuer</td>
+        <td>Ask the issuer which check failed; the merchant does not receive it</td>
+        <td>after 24h</td>
+      </tr>
+      <tr>
+        <td>Address entered differs by accent or abbreviation</td>
+        <td>You</td>
+        <td>Re-enter the street exactly as the issuer holds it, accents included</td>
+        <td>immediately</td>
+      </tr>
+      <tr>
+        <td>Verification prompt opens but never completes</td>
+        <td>Issuer</td>
+        <td>Finish the verification in the issuer app, then return to checkout</td>
+        <td>immediately</td>
+      </tr>
+      <tr>
+        <td>PayPal or Venmo selected as the method</td>
+        <td>Merchant</td>
+        <td>Not accepted anywhere; switch to a credit or debit card</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Card issued outside a supported billing location</td>
+        <td>Merchant</td>
+        <td>Change the billing location on the account, not the card number</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Plan already downgraded after a failed charge</td>
+        <td>Merchant</td>
+        <td>Check Settings, then Billing, for the recorded payment status</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Want the charge on a different day of the month</td>
+        <td>You</td>
+        <td>Unsubscribe, then resubscribe on the date you want billed</td>
+        <td>next billing cycle</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Bottom line: read the method column first, because a PayPal-shaped failure cannot be retried into success, and an address-string failure never reaches the balance check at all.</p>
+
+  <h2 id="address">The address rule is stricter than it looks</h2>
+
+  <p>The billing address is checked against what the issuer holds, not against what is correct in your country. That produces a failure mode that looks arbitrary: the address is right, the payment is declined anyway.</p>
+
+  <blockquote>"Even minor discrepancies, such as a missing accent mark or a misspelled street name, can trigger a decline."</blockquote>
+
+  <p>In practice this means three separate strings have to agree: the street line, the postal code, and the country. Diacritics count. Abbreviations count. A transliterated street name that the issuer stores in its original script will fail if you type the Latin form, and the reverse is equally true.</p>
+
+  <p>The same article explains why the decline message is so unhelpful: Anthropic states that it does not receive detailed information from issuing banks about the specific reason for a decline, only that there are common contributing factors. That is not a brush-off; it is the actual data flow.</p>
+
+  <h2 id="downgrade">If the payment already failed and the plan changed</h2>
+
+  <p>The downgrade is confirmed in the billing FAQ, without a date attached:</p>
+
+  <blockquote>"Your payment method failed and your account was downgraded. To check this, navigate to Settings > Billing to confirm your recent payment status and update your payment method or billing details if needed."</blockquote>
+
+  <p>What is not published is the time between the failure and the downgrade, and any restoration rule. A widely repeated "you get three days" figure does not appear in Anthropic's documentation. Do not plan around it.</p>
+
+  <p>The billing date is a separate matter and is documented clearly. There is no way to move it directly; the documented route is to unsubscribe and resubscribe on the date you want:</p>
+
+  <blockquote>"No, there isn't a direct way to change your subscription billing date. However, you can unsubscribe from your current plan, then resubscribe on your preferred billing date to establish your new monthly billing cycle on a different date."</blockquote>
+
+  <p>Two consequences follow. A resubscription starts a new cycle from that day, so a mid-cycle move costs a full period. And a cancellation made less than 24 hours before the billing date does not prevent the next charge, because cancellation must be made at least 24 hours before it.</p>
+
+  <h2>The seven checks Anthropic lists</h2>
+
+  <p>The official decline article is organised as a sequence rather than a list of causes. Following it in order avoids the common mistake of changing three variables at once.</p>
+
+  <ol>
+    <li>Ensure the billing location is one that is supported.</li>
+    <li>Verify the billing address, character for character.</li>
+    <li>Complete 3D Secure verification where it applies.</li>
+    <li>Use an accepted payment method, which means a card for web subscriptions.</li>
+    <li>Confirm sufficient funds, including holds from earlier attempts.</li>
+    <li>Retry the payment, once, after one of the above has changed.</li>
+    <li>Contact the issuing bank, which is the only party holding the actual refusal reason.</li>
+  </ol>
+
+  <div class="callout">
+    The one detail that catches people on this query is the card country. A card issued in a country the merchant does not bill in fails the location check before any balance or address comparison runs, and no retry changes it. If two different cards from the same country both fail, the location is the variable to test, not the cards.
+  </div>
+
+  <h2 id="faq">Questions this query actually asks</h2>
+
+  <details open>
+    <summary>Does Anthropic accept PayPal for Claude Pro?</summary>
+    <p>No. Anthropic states that it does not accept third-party payment processors such as PayPal or Venmo, and that subscriptions purchased on the web are paid by credit or debit card only. ACH bank transfer exists, but only for self-serve Enterprise plans and API accounts on monthly invoicing.</p>
+  </details>
+
+  <details>
+    <summary>Why does my correct billing address still get declined?</summary>
+    <p>Because the check compares your entry with what the issuer holds, character by character. Anthropic notes that even a missing accent mark or a misspelled street name can trigger a decline, so the address has to be entered exactly as the issuer has it, not as it normally appears in local mail.</p>
+  </details>
+
+  <details>
+    <summary>Can I change the date Claude Pro bills me?</summary>
+    <p>Not directly. Anthropic states there is no way to change the billing date, and that the way to move it is to unsubscribe and resubscribe on the preferred date, which establishes a new monthly cycle on that date. The new cycle is calculated from the resubscription day, not from the old one.</p>
+  </details>
+
+  <details>
+    <summary>My payment failed and the plan was downgraded. Can I get the old cycle back?</summary>
+    <p>Anthropic confirms that a failed payment method leads to a downgrade, but does not publish a grace period length or a restoration rule. In practice the reliable path is to settle the outstanding amount and resubscribe, since the billing date follows the resubscription day.</p>
+  </details>
+
+  <details>
+    <summary>Should I retry after a decline on the Claude checkout page?</summary>
+    <p>Once, and only after changing the thing most likely responsible: the exact address, the card type, or the verification step with the issuer. Anthropic suggests attempting the transaction again later for temporary failures, but gives no count and no interval, and repeated identical attempts raise the risk score on the card.</p>
+  </details>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Anthropic, <a href="https://support.claude.com/en/articles/9402418-why-was-my-card-declined">Why was my card declined</a>, read 15 December 2026.</li>
+    <li>Anthropic, <a href="https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs">Paid plan billing FAQs</a>, read 15 December 2026.</li>
+    <li>Anthropic, <a href="https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription">Cancel your Pro, Max or Ultra subscription</a>, read 15 December 2026.</li>
+  </ul>
+
+  <h2>Related notes</h2>
+  <ul>
+    <li><a href="https://waiav123.github.io/chatgpt-renewal-failed/">ChatGPT Plus renewal failed: what OpenAI publishes and what it does not</a></li>
+    <li><a href="https://waiav123.github.io/card-declined-ai/">Card declined on an AI subscription: seven reasons and who owns each</a></li>
+    <li><a href="https://waiav123.github.io/code-51-declined/">Card declined with code 51: what the code says about ownership</a></li>
+    <li><a href="https://waiav123.github.io/ai-sub-guide/">AI 订阅报错与掉线：中文排障索引</a></li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Payment Error Notes · Independent diagnostic pages on card and subscription errors. No products, no cards, no services sold, no accounts for sale. Official policy changes; the quoted passages are dated.</p>
+  </div>
+</footer>
+
+</body>
+</html>
